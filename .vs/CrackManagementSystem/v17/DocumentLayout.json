@@ -1,0 +1,252 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\crackmanagementui\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|solutionrelative:crackmanagementui\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\crackmanagementui\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|solutionrelative:crackmanagementui\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|e:\\paper\\paper_crack\\code\\crackmanagementsystem\\crackmanagementui\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|solutionrelative:crackmanagementui\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|e:\\paper\\paper_crack\\code\\crackmanagementsystem\\crackmanagementui\\viewmodels\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|solutionrelative:crackmanagementui\\viewmodels\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\crackmanagementui\\models\\chatsession.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|solutionrelative:crackmanagementui\\models\\chatsession.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\crackmanagementui\\converters\\booleantovisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|solutionrelative:crackmanagementui\\converters\\booleantovisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\crackmanagementui\\services\\agentclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|solutionrelative:crackmanagementui\\services\\agentclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\crackmanagementui\\services\\chathistoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|solutionrelative:crackmanagementui\\services\\chathistoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\crackmanagementui\\converters\\markdowntohtmlconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|solutionrelative:crackmanagementui\\converters\\markdowntohtmlconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{91A1C36E-D14F-45A3-AF8A-6B00D003AA2D}|AgentBackend\\AgentBackend.pyproj|E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\AgentBackend\\main.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{91A1C36E-D14F-45A3-AF8A-6B00D003AA2D}|AgentBackend\\AgentBackend.pyproj|solutionrelative:AgentBackend\\main.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B621CAF9-01B5-493B-9AFB-32BED6586DD2}|CrackManagement\\CrackManagement.csproj|E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\crackmanagement\\crackcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B621CAF9-01B5-493B-9AFB-32BED6586DD2}|CrackManagement\\CrackManagement.csproj|solutionrelative:crackmanagement\\crackcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{00000000-0000-0000-0000-000000000000}|\u003CSolution\u003E|CrackManagement||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\crackmanagementui\\services\\deepseekclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AEA03A79-AA68-407B-A216-374406BC296E}|CrackManagementUI\\CrackManagementUI.csproj|solutionrelative:crackmanagementui\\services\\deepseekclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainViewModel.cs",
+              "DocumentMoniker": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\ViewModels\\MainViewModel.cs",
+              "RelativeDocumentMoniker": "CrackManagementUI\\ViewModels\\MainViewModel.cs",
+              "ToolTip": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\ViewModels\\MainViewModel.cs",
+              "RelativeToolTip": "CrackManagementUI\\ViewModels\\MainViewModel.cs",
+              "ViewState": "AQIAALgAAAAAAAAAAAA7wNkAAAA6AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T10:18:29.351Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RelayCommand.cs",
+              "DocumentMoniker": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\ViewModels\\RelayCommand.cs",
+              "RelativeDocumentMoniker": "CrackManagementUI\\ViewModels\\RelayCommand.cs",
+              "ToolTip": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\ViewModels\\RelayCommand.cs",
+              "RelativeToolTip": "CrackManagementUI\\ViewModels\\RelayCommand.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABoAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-27T14:42:36.026Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ChatHistoryService.cs",
+              "DocumentMoniker": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\Services\\ChatHistoryService.cs",
+              "RelativeDocumentMoniker": "CrackManagementUI\\Services\\ChatHistoryService.cs",
+              "ToolTip": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\Services\\ChatHistoryService.cs",
+              "RelativeToolTip": "CrackManagementUI\\Services\\ChatHistoryService.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAHgAAAA1AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-27T03:58:01.308Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "CrackManagementUI\\MainWindow.xaml",
+              "ToolTip": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\MainWindow.xaml",
+              "RelativeToolTip": "CrackManagementUI\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-16T14:15:07.73Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "CrackManagement",
+              "DocumentMoniker": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagement\\CrackManagement.csproj",
+              "RelativeDocumentMoniker": "CrackManagement\\CrackManagement.csproj",
+              "ToolTip": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagement\\CrackManagement.csproj",
+              "RelativeToolTip": "CrackManagement\\CrackManagement.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-05-21T10:26:51.554Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "DeepSeekClient.cs",
+              "DocumentMoniker": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\Services\\DeepSeekClient.cs",
+              "RelativeDocumentMoniker": "CrackManagementUI\\Services\\DeepSeekClient.cs",
+              "ToolTip": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\Services\\DeepSeekClient.cs",
+              "RelativeToolTip": "CrackManagementUI\\Services\\DeepSeekClient.cs",
+              "ViewState": "AQIAABEAAAAAAAAAAAAkwCMAAAAeAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-21T07:01:36.109Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AgentClient.cs",
+              "DocumentMoniker": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\Services\\AgentClient.cs",
+              "RelativeDocumentMoniker": "CrackManagementUI\\Services\\AgentClient.cs",
+              "ToolTip": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\Services\\AgentClient.cs",
+              "RelativeToolTip": "CrackManagementUI\\Services\\AgentClient.cs",
+              "ViewState": "AQIAABYAAAAAAAAAAAA4wBcAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-21T06:30:02.596Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "main.py",
+              "DocumentMoniker": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\AgentBackend\\main.py",
+              "RelativeDocumentMoniker": "AgentBackend\\main.py",
+              "ToolTip": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\AgentBackend\\main.py",
+              "RelativeToolTip": "AgentBackend\\main.py",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAB8AAAATAAAA",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKlSURBVEhL1ZXPTlpBFMY//opaRUFQMNGNQqqhDSHplrAiKQt3rpq4JakP4Gu0LlzoyidAYtINT0C7MI2BhLAgIepCiBL\u002BqcDYcw5XvMrFtElt0l/y5Q6XmW9mzjkzF6/K/f291no9TNpTj5X0lvSO9IZkIb1Ej9Qg/STlSV3SSOykL6QWSf2heAyPZQ9DbCTuwCsyMvgd8eq/kthriPekNslooLLZbCoUCimPx6PMZrNhH03swV6CWXsyIdJYv/kImYFMsbW1hVgsBqfTifX1dUxMTMBkMkqheLCXoJ\u002BAE/oENo7H40gmk1hcXES5XEalUpH/aDdYXl7G2NjQmpiBF1fMA/rJEA6Hsb29jdnZWXS7XTSbTTGbmZnB1NQUpqenQWHD7e0tMpkMstmsNlJ44vXAZ9IglpFIRB0cHKiLiwvV6XTUc3q9nry/vLxUiURCnwMWewn6Gv9A\u002BthvAm63G\u002Bfn5zg5OcHNzY38npyclLjzjlqtFmq1GtLpNFKpFK6urrSRwjfSd26MnGB\u002Bfh7j4\u002BO4vr7G6emphIAT6/f7xbjdbqNarWJ/fx9nZ2fyTsdgAsNYMVw9zN3dncSZE3x4eChmFBpYLBZZfS6XA4VL\u002BhoxcgIOBZtwIrmaVlZWsLS0NLi/OHxHR0eyEw7ZKEZOYLfb4fV6sbq6KmHh6uEcMLyDUqmEjY0NqbaX0E/w5Gqt1\u002BsIBAJYW1uTM8C7YDGNRgMulwvRaBSbm5uYm5uT9zoGXvokR0iJfhNyoIrFouwkGAzKDvgcLCwsgKpUKourZ29vD4VCQRs14Jj0o9985BPpeT0ryoPy\u002BXxqZ2dHkaHK5/Nqd3dXUT6U1Wod6q\u002BJvYbg\u002B//Fy47uIkVxVw6Hw7CPJvZgryFe/bpm/voH559/Mv83gF8Z7F\u002BrnDiTowAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-05-21T06:27:52.813Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ChatSession.cs",
+              "DocumentMoniker": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\Models\\ChatSession.cs",
+              "RelativeDocumentMoniker": "CrackManagementUI\\Models\\ChatSession.cs",
+              "ToolTip": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\Models\\ChatSession.cs",
+              "RelativeToolTip": "CrackManagementUI\\Models\\ChatSession.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAgAAAAcAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T13:10:21.406Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "CrackCommand.cs",
+              "DocumentMoniker": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagement\\CrackCommand.cs",
+              "RelativeDocumentMoniker": "CrackManagement\\CrackCommand.cs",
+              "ToolTip": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagement\\CrackCommand.cs",
+              "RelativeToolTip": "CrackManagement\\CrackCommand.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABQAAAA6AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T10:19:34.024Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "BooleanToVisibilityConverter.cs",
+              "DocumentMoniker": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\Converters\\BooleanToVisibilityConverter.cs",
+              "RelativeDocumentMoniker": "CrackManagementUI\\Converters\\BooleanToVisibilityConverter.cs",
+              "ToolTip": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\Converters\\BooleanToVisibilityConverter.cs",
+              "RelativeToolTip": "CrackManagementUI\\Converters\\BooleanToVisibilityConverter.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAUAAAAfAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T10:17:42.813Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "CrackManagementUI\\MainWindow.xaml.cs",
+              "ToolTip": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\MainWindow.xaml.cs",
+              "RelativeToolTip": "CrackManagementUI\\MainWindow.xaml.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAHAAAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T10:13:47.221Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MarkdownToHtmlConverter.cs",
+              "DocumentMoniker": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\Converters\\MarkdownToHtmlConverter.cs",
+              "RelativeDocumentMoniker": "CrackManagementUI\\Converters\\MarkdownToHtmlConverter.cs",
+              "ToolTip": "E:\\Paper\\Paper_Crack\\Code\\CrackManagementSystem\\CrackManagementUI\\Converters\\MarkdownToHtmlConverter.cs",
+              "RelativeToolTip": "CrackManagementUI\\Converters\\MarkdownToHtmlConverter.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABEAAABEAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T05:28:56.887Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

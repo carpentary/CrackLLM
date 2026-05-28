@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Name": "CrackManagementUI\\CrackManagementUI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Name": "AgentBackend\\AgentBackend.pyproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

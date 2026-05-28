@@ -1,0 +1,968 @@
+﻿<Window x:Class="CrackManagementUI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BIM Defect Hub" Height="850" Width="1500"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        FontFamily="Segoe UI, Microsoft YaHei UI"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        <!--<conv:MarkdownToHtmlConverter x:Key="MarkdownToHtml"/>-->
+        <!-- 颜色 -->
+        <SolidColorBrush x:Key="BgCanvas" Color="#F1F5F9"/>
+        <SolidColorBrush x:Key="BgCard" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="BgHover" Color="#F8FAFC"/>
+        <SolidColorBrush x:Key="Primary" Color="#3B82F6"/>
+        <SolidColorBrush x:Key="Success" Color="#10B981"/>
+        <SolidColorBrush x:Key="Warning" Color="#F59E0B"/>
+        <SolidColorBrush x:Key="Danger" Color="#EF4444"/>
+        <SolidColorBrush x:Key="TextMain" Color="#0F172A"/>
+        <SolidColorBrush x:Key="TextSub" Color="#64748B"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#94A3B8"/>
+        <SolidColorBrush x:Key="BorderBase" Color="#E2E8F0"/>
+
+        <!-- 按钮样式 -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource BgCard}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSub}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBase}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}"
+                                BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- 🔹 提取为公共样式（放在 Window.Resources） -->
+        <Style x:Key="AgentItemStyle" TargetType="Border">
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+
+            <Style.Triggers>
+                <!-- ✅ 悬停态：微背景 + 平滑过渡 -->
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F8FAFC"/>
+                </Trigger>
+
+                <!-- ✅ 选中态：左侧强调线 + 浅蓝背景 -->
+                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                    <Setter Property="Background" Value="#EFF6FF"/>
+                    <Setter Property="BorderBrush" Value="#3B82F6"/>
+                    <Setter Property="BorderThickness" Value="3,0,0,0"/>
+                    <Setter Property="Padding" Value="7,8"/>
+                    <!-- 补偿边框 -->
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <!-- Chat 消息气泡 -->
+        <!-- 🔹 Chat 气泡样式 -->
+        <Style x:Key="ChatBubbleUser" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource Primary}"/>
+            <Setter Property="CornerRadius" Value="16,16,4,16"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="Margin" Value="0,4,40,4"/>
+        </Style>
+
+        <Style x:Key="ChatBubbleAI" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource BgHover}"/>
+            <Setter Property="CornerRadius" Value="16,16,16,4"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="Margin" Value="40,4,0,4"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBase}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="ThinScrollBar" TargetType="ScrollBar">
+            <Setter Property="Width" Value="2"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Track x:Name="PART_Track" IsDirectionReversed="True">
+                            <Track.Thumb>
+                                <Thumb Background="#CBD5E1">
+                                    <Thumb.Template>
+                                        <ControlTemplate>
+                                            <Border Background="#CBD5E1" CornerRadius="4"/>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+        <Style x:Key="SegmentedTabStyle" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{StaticResource TextSub}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="18,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <!-- ✅ 移除默认圆点，纯背景切换 -->
+                        <Border x:Name="bg" Background="Transparent" 
+                        CornerRadius="6" Padding="{TemplateBinding Padding}"
+                        VerticalAlignment="Center">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#CBD5E1"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="White"/>
+                                <Setter Property="Foreground" Value="{StaticResource Primary}"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <!-- 选中态微阴影，提升层级感 -->
+                                <Setter TargetName="bg" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect BlurRadius="10" ShadowDepth="1" Opacity="0.08" Color="#000"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- 🔹 侧边栏 Expander 专用样式（箭头旋转 + 内容显隐） -->
+        <Style x:Key="SidebarExpanderStyle" TargetType="Expander">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Expander">
+                        <StackPanel>
+                            <!-- 头部按钮 -->
+                            <ToggleButton x:Name="HeaderBtn" IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                  Background="Transparent" BorderThickness="0" Padding="8,6" HorizontalAlignment="Stretch" Cursor="Hand">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ContentPresenter ContentSource="Header"/>
+                                    <Path Grid.Column="1" x:Name="Arrow" Data="M 0 0 L 5 5 L 10 0 Z" Fill="{StaticResource TextMuted}" 
+                                  VerticalAlignment="Center" Margin="4,2,0,0" RenderTransformOrigin="0.5,0.5">
+                                        <Path.RenderTransform>
+                                            <RotateTransform Angle="0"/>
+                                        </Path.RenderTransform>
+                                    </Path>
+                                </Grid>
+                            </ToggleButton>
+                            <!-- 内容区域 -->
+                            <ContentPresenter x:Name="ContentSite" Visibility="Collapsed" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsExpanded" Value="True">
+                                <Setter TargetName="ContentSite" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="Arrow" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <RotateTransform Angle="180"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" SourceName="HeaderBtn" Value="True">
+                                <Setter TargetName="HeaderBtn" Property="Background" Value="{StaticResource BgHover}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- 主容器 -->
+    <Border Background="{StaticResource BgCanvas}" CornerRadius="20,20,20,20" BorderBrush="{StaticResource BorderBase}" BorderThickness="1" >
+            
+
+        <Grid Margin="0,0,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="32"/>
+                <!-- 🔹 标题栏高度 -->
+                <RowDefinition Height="*"/>
+                <!-- 🔹 主内容区域 -->
+            </Grid.RowDefinitions>
+
+            <!-- 🔹 1. 窗口控制栏（关闭/最小化按钮） -->
+            <Border Grid.Row="0" 
+                Background="{StaticResource BgCard}" 
+                CornerRadius="20,20,0,0" 
+                VerticalAlignment="Top">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,4,12,0">
+
+                    <!-- 最小化按钮 -->
+                    <Button Content="−" 
+                        Width="28" Height="28" 
+                        Background="Transparent" BorderThickness="0"
+                        Foreground="{StaticResource TextMuted}"
+                        FontSize="16" FontWeight="Bold" Cursor="Hand"
+                        Click="MinimizeButton_Click" ToolTip="Minimize">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#E2E8F0"/>
+                                        <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <!-- 关闭按钮 -->
+                    <Button Content="✕" 
+                        Width="28" Height="28" 
+                        Background="Transparent" BorderThickness="0"
+                        Foreground="{StaticResource TextMuted}"
+                        FontSize="14" FontWeight="Bold" Cursor="Hand"
+                        Click="CloseButton_Click" ToolTip="Close"
+                        Margin="4,0,0,0">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource Danger}"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+            </Border>
+            <Grid Grid.Row="1" Margin="0,0,0,0">
+                <!-- ✅ 不再需要 Margin="0,32,0,0" -->
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="260"/>
+                    <ColumnDefinition Width="0.35*"/>
+                    <ColumnDefinition Width="0.5*"/>
+                </Grid.ColumnDefinitions>
+                <!-- ================= 左侧：Agent 导航 & 历史 (重构版) ================= -->
+                <Border Grid.Column="0" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderBase}" BorderThickness="0,0,1,0" CornerRadius="0,0,0,20"> 
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- 1. 顶部：Logo -->
+                        <Border Grid.Row="0" Padding="16,16,16,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Background="{StaticResource Primary}" Width="32" Height="32" CornerRadius="8">
+                                    <TextBlock Text="🏗️" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Grid.Column="1" Text="IBIM Hub" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextMain}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                <!-- 菜单图标 -->
+                                <TextBlock Grid.Column="2" Text="☰" FontSize="20" Foreground="{StaticResource TextSub}" Cursor="Hand"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- 2. 中间：滚动内容区 -->
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="8">
+                            <StackPanel>
+
+                                <!-- 🔹 新建对话按钮 -->
+                                <Button Content="✚ New Chat" Style="{StaticResource ModernButton}" Command="{Binding NewChatCommand}"
+                        Background="{StaticResource Primary}" Foreground="White" 
+                        Padding="10,10" HorizontalAlignment="Stretch" Margin="0,0,0,16"/>
+
+                                <!-- 🔹 搜索框 -->
+                                <Border Background="{StaticResource BgHover}" CornerRadius="8" Padding="10,8" Margin="0,0,0,16">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="🔍" FontSize="14" Foreground="{StaticResource TextSub}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                        <TextBox Grid.Column="1" Background="Transparent" BorderThickness="0" FontSize="13" Text="Search chats..." Foreground="{StaticResource TextMain}"/>
+                                    </Grid>
+                                </Border>
+
+                                <!-- 🔹 折叠组：智能体 (Agents) -->
+                                <Expander IsExpanded="True" Style="{StaticResource SidebarExpanderStyle}">
+                                    <Expander.Header>
+                                        <TextBlock Text="ACTIVE AGENTS" FontWeight="Bold" FontSize="11" Foreground="{StaticResource TextMuted}"/>
+                                    </Expander.Header>
+
+                                    <StackPanel>
+                                        <!--  Agent 项模板（复用） -->
+                                        <ItemsControl ItemsSource="{Binding AgentList}">
+                                            <!-- 绑定 ViewModel 集合 -->
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Style="{StaticResource AgentItemStyle}">
+                                                        <Border.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" 
+                                          Command="{Binding DataContext.SwitchAgentCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                          CommandParameter="{Binding AgentType}"/>
+                                                        </Border.InputBindings>
+
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="36"/>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                            </Grid.ColumnDefinitions>
+
+                                                            <!-- ✅ 动态图标背景色 -->
+                                                            <Border Grid.Column="0" Background="{Binding IconBg}" Width="36" Height="36" CornerRadius="8">
+                                                                <TextBlock Text="{Binding Icon}" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                            </Border>
+
+                                                            <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                                                <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextMain}"/>
+                                                                <TextBlock Text="{Binding Description}" FontSize="11" Foreground="{StaticResource TextSub}" Margin="0,2,0,0"/>
+                                                            </StackPanel>
+
+                                                            <!-- ✅ 选中态显示 ✓ 图标，替代无意义的 📌 -->
+                                                            <TextBlock Grid.Column="2" Text="✓" FontSize="14" Foreground="{StaticResource Primary}" 
+                                       VerticalAlignment="Center" Visibility="{Binding IsSelected, Converter={StaticResource BoolToVis}}"/>
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Expander>
+                                <!-- 🔹 分割线 -->
+                                <Border Height="1" Background="{StaticResource BorderBase}" Margin="4,8,4,12"/>
+
+                                <!-- 🔹 折叠组：历史对话 (History) -->
+                                <Expander IsExpanded="True" Style="{StaticResource SidebarExpanderStyle}">
+                                    <Expander.Header>
+                                        <TextBlock Text="RECENT CHATS" FontWeight="Bold" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
+                                    </Expander.Header>
+
+                                    <!-- 🔹 历史列表绑定（增强 UI + 悬浮交互） -->
+                                    <ItemsControl ItemsSource="{Binding HistorySessions}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <!-- 历史项容器：悬停显示删除按钮 -->
+                                                <Border x:Name="SessionItem" 
+                                                    Padding="8,6" CornerRadius="8" Background="Transparent" 
+                                                    Cursor="Hand" Margin="0,1"
+                                                    Tag="{Binding}">
+                                                    <!-- 🔑 缓存 ChatSession 对象 -->
+
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Setter Property="Background" Value="Transparent"/>
+                                                            <Style.Triggers>
+                                                                <!-- ✅ 悬停效果 -->
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter Property="Background" Value="#F1F5F9"/>
+                                                                    <Setter Property="BorderBrush" Value="#E2E8F0"/>
+                                                                    <Setter Property="BorderThickness" Value="1"/>
+                                                                    <Setter Property="Padding" Value="7,5"/>
+                                                                </Trigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+
+                                                    <!-- 🔹 单击加载历史 -->
+                                                    <Grid MouseLeftButtonUp="HistoryItem_MouseUp">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <!-- 标题区域 -->
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <!-- 删除按钮区域 -->
+                                                        </Grid.ColumnDefinitions>
+
+                                                        <!-- 左侧：标题 + 时间 + 徽章 -->
+                                                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                                            <!-- Agent 图标 -->
+                                                            <Border Width="28" Height="28" CornerRadius="6" Background="#F8FAFC" Margin="0,0,8,0" VerticalAlignment="Center">
+                                                                <TextBlock Text="{Binding AgentIcon}" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                            </Border>
+
+                                                            <!-- 标题 + 时间 -->
+                                                            <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                                                                <TextBlock Text="{Binding Title}" FontSize="12.5" FontWeight="Medium" Foreground="{StaticResource TextMain}" 
+                                   TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}" MaxWidth="150"/>
+                                                                <TextBlock Text="{Binding TimeAgo}" FontSize="10" Foreground="{StaticResource TextMuted}" Margin="0,2,0,0"/>
+                                                            </StackPanel>
+                                                        </StackPanel>
+
+                                                        <!-- 右侧：消息数徽章 + 删除按钮 -->
+                                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                            <!-- 消息数徽章 -->
+                                                            <Border Background="{StaticResource BgCanvas}" CornerRadius="10" Padding="4,2" MinWidth="22" Margin="0,0,8,0" VerticalAlignment="Center">
+                                                                <TextBlock Text="{Binding MessageCount}" FontSize="9.5" FontWeight="SemiBold" Foreground="{StaticResource TextSub}" HorizontalAlignment="Center"/>
+                                                            </Border>
+
+                                                            <!-- 🔹 删除按钮：默认隐藏，悬停时显示 -->
+                                                            <Button x:Name="DeleteBtn" 
+                                                                Content="🗑️" 
+                                                                Width="24" Height="24"
+                                                                Background="Transparent" 
+                                                                BorderThickness="0"
+                                                                Foreground="{StaticResource Danger}"
+                                                                Cursor="Hand"
+                                                                Visibility="Collapsed" 
+                                                                Click="DeleteBtn_Click"
+                                                                ToolTip="Delete chat"
+                                                                VerticalAlignment="Center">
+                                                                <Button.Style>
+                                                                    <Style TargetType="Button">
+                                                                        <Setter Property="Template">
+                                                                            <Setter.Value>
+                                                                                <ControlTemplate TargetType="Button">
+                                                                                    <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                                                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                                    </Border>
+                                                                                </ControlTemplate>
+                                                                            </Setter.Value>
+                                                                        </Setter>
+                                                                        <Style.Triggers>
+                                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                                <Setter Property="Background" Value="#FEE2E2"/>
+                                                                            </Trigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Button.Style>
+                                                            </Button>
+                                                        </StackPanel>
+                                                    </Grid>
+
+                                                    <!-- 🔹 关键：悬停时显示删除按钮 -->
+                                                    <Border.Triggers>
+                                                        <!-- 悬停时淡入显示删除按钮 -->
+                                                        <EventTrigger RoutedEvent="MouseEnter">
+                                                            <BeginStoryboard>
+                                                                <Storyboard>
+                                                                    <ObjectAnimationUsingKeyFrames Storyboard.TargetName="DeleteBtn" Storyboard.TargetProperty="Visibility">
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
+                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                    <DoubleAnimation Storyboard.TargetName="DeleteBtn" Storyboard.TargetProperty="Opacity"
+                               From="0" To="1" Duration="0:0:0.15"/>
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </EventTrigger>
+
+                                                        <!-- 离开时淡出隐藏删除按钮 -->
+                                                        <EventTrigger RoutedEvent="MouseLeave">
+                                                            <BeginStoryboard>
+                                                                <Storyboard>
+                                                                    <DoubleAnimation Storyboard.TargetName="DeleteBtn" Storyboard.TargetProperty="Opacity"
+                                                                        From="1" To="0" Duration="0:0:0.15"/>
+                                                                    <ObjectAnimationUsingKeyFrames Storyboard.TargetName="DeleteBtn" Storyboard.TargetProperty="Visibility">
+                                                                        <DiscreteObjectKeyFrame KeyTime="0:0:0.15" Value="{x:Static Visibility.Collapsed}"/>
+                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </EventTrigger>
+                                                    </Border.Triggers>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Expander>
+
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- 3. 底部：用户卡片 -->
+                        <Border Grid.Row="2" Padding="12" Margin="8,0,8,8" CornerRadius="10" Background="{StaticResource BgHover}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Admin User" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextMain}"/>
+                                    <TextBlock Text="Pro License" FontSize="10" Foreground="{StaticResource TextSub}"/>
+                                </StackPanel>
+                                <Ellipse Grid.Column="1" Width="32" Height="32" Fill="{StaticResource Primary}"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Border>
+                <!-- ================= 中间：Chat 界面 ================= -->
+                <Border Grid.Column="1" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderBase}" BorderThickness="0,0,1,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- 🔹 1. Chat 头部 -->
+                        <Border Grid.Row="0" Padding="16" BorderBrush="{StaticResource BorderBase}" BorderThickness="0,0,0,1" >
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- 左侧：标题 + 当前 Agent -->
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Chat " FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextMain}"/>
+                                    <TextBlock Text="•" FontSize="16" Foreground="{StaticResource TextMuted}" Margin="8,0,8,0"/>
+                                    <TextBlock Text="{Binding SelectedAgent, StringFormat='{}{0} Agent'}" FontSize="14" Foreground="{StaticResource Primary}" FontWeight="SemiBold"/>
+                                </StackPanel>
+
+                                <!-- 右侧：状态指示器 -->
+                                <Border Grid.Column="1" Background="#F0FDF4" CornerRadius="6" Padding="8,4">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="6" Height="6" Fill="{StaticResource Success}" Margin="0,0,6,0"/>
+                                        <TextBlock Text="Online" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource Success}"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Border>
+
+                        <!-- 🔹 2. 消息列表 (动态绑定) -->
+                        <!-- 🔹 消息列表 - 终极调试版（移除所有 Visibility 绑定） -->
+                        <Border Grid.Row="1" Background="Transparent">
+                            <ScrollViewer x:Name="ChatScrollViewer" VerticalScrollBarVisibility="Auto" Padding="16">
+                                <ItemsControl x:Name="ChatItemsControl" ItemsSource="{Binding Messages}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,0,0,12">
+
+                                                <!-- 👤 用户消息（保持不变） -->
+                                                <Border x:Name="UserBubble" 
+                                                    Background="#3B82F6" 
+                                                    CornerRadius="16,16,4,16" 
+                                                    Padding="14,10" 
+                                                    HorizontalAlignment="Right" 
+                                                    MaxWidth="420">
+                                                    <TextBlock Text="{Binding Content}" 
+                                                       Foreground="White" 
+                                                       TextWrapping="Wrap" 
+                                                       FontSize="13.5"/>
+                                                </Border>
+
+                                                <!-- 🤖 AI 消息（重构：时间移至气泡外） -->
+                                                <StackPanel x:Name="AiBubble" 
+                                                    HorizontalAlignment="Left" 
+                                                    Margin="0,0,0,8">
+
+                                                    <!-- 内部横向布局：头像 + 气泡 -->
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Border Background="#F8FAFC" 
+                                                            CornerRadius="16,16,16,4" 
+                                                            Padding="14,10" 
+                                                            BorderBrush="#E2E8F0" 
+                                                            BorderThickness="1" 
+                                                            MaxWidth="420">
+                                                            <TextBlock Text="{Binding Content}" 
+                                                               Foreground="#0F172A" 
+                                                               TextWrapping="Wrap" 
+                                                               FontSize="13.5"/>
+                                                        </Border>
+                                                    </StackPanel>
+
+                                                    <!-- 🔹 时间戳独立显示在气泡下方 -->
+                                                    <TextBlock Text="{Binding Time}" 
+                                                       FontSize="10" 
+                                                       Foreground="#94A3B8" 
+                                                       Margin="42,4,0,0" 
+                                                       HorizontalAlignment="Left"/>
+                                                </StackPanel>
+
+                                            </Grid>
+
+                                            <!-- 显隐控制（保持不变） -->
+                                            <DataTemplate.Triggers>
+                                                <DataTrigger Binding="{Binding IsUser}" Value="True">
+                                                    <Setter TargetName="UserBubble" Property="Visibility" Value="Visible"/>
+                                                    <Setter TargetName="AiBubble" Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding IsUser}" Value="False">
+                                                    <Setter TargetName="UserBubble" Property="Visibility" Value="Collapsed"/>
+                                                    <Setter TargetName="AiBubble" Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </DataTemplate.Triggers>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Border>
+
+                        <!-- 🔹 3. 输入框区域 -->
+                        <Border Grid.Row="2" Padding="16" BorderBrush="{StaticResource BorderBase}" BorderThickness="0,1,0,0" Background="{StaticResource BgCard}">
+                            <Grid>
+                                <!-- 🔹 修改输入框区域的 Grid 列定义 -->
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <!-- 新增：上传按钮列 -->
+                                    <ColumnDefinition Width="*"/>
+                                    <!-- 输入框 -->
+                                    <ColumnDefinition Width="Auto"/>
+                                    <!-- 发送按钮 -->
+                                </Grid.ColumnDefinitions>
+
+                                <!-- 🔹 新增：上传按钮 -->
+                                <Button Grid.Column="0" 
+                                Content="📎" 
+                                Command="{Binding UploadFileCommand}"
+                                Style="{StaticResource ModernButton}"
+                                Background="#F1F5F9" 
+                                Foreground="#475569"
+                                Width="40" Height="40" 
+                                Margin="0,0,8,0"
+                                ToolTip="上传文件"/>
+                                <!-- 输入框 + 占位符 -->
+                                <Border Grid.Column="1" Background="{StaticResource BgHover}" CornerRadius="10" Padding="12,10">
+                                    <Grid>
+                                        <TextBox x:Name="ChatInputBox" Text="{Binding ChatInput, UpdateSourceTrigger=PropertyChanged}" 
+                                 Background="Transparent" BorderThickness="0" FontSize="13"
+                                 Foreground="{StaticResource TextMain}" AcceptsReturn="True" MaxHeight="120"
+                                 TextWrapping="Wrap" PreviewKeyDown="ChatInputBox_PreviewKeyDown"/>
+
+                                        <!-- 智能占位符 (输入为空时显示) -->
+                                        <TextBlock Text="" 
+                                   Foreground="{StaticResource TextMuted}" FontSize="13" Padding="0,2" IsHitTestVisible="False">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Text, ElementName=ChatInputBox}" Value="">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Grid>
+                                </Border>
+
+                                <!-- 发送按钮 -->
+                                <Button Grid.Column="2" Content="➤" Style="{StaticResource ModernButton}" 
+                        Background="{StaticResource Primary}" Foreground="White"
+                        Padding="12,10" Margin="8,0,0,0" Command="{Binding SendCommand}"
+                        ToolTip="Send (Enter)"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- ================= 右侧：Dashboard ================= -->
+                <Border Grid.Column="2" Background="{StaticResource BgCanvas}" CornerRadius="20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Dashboard 头部 -->
+                        <Border Grid.Row="0" Padding="20,16" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderBase}" BorderThickness="0,0,0,1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Dashboard" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextMain}"/>
+                                    <TextBlock Text="Real-time defect monitoring" FontSize="12" Foreground="{StaticResource TextSub}" Margin="0,2,0,0"/>
+                                </StackPanel>
+
+                                <!-- 现代分段控制器 -->
+                                <Border Background="#E2E8F0" CornerRadius="8" Padding="4" HorizontalAlignment="Right">
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton Content="Overview"
+                     IsChecked="{Binding IsTabOverview, Mode=OneWay}"
+                     Command="{Binding SwitchTabCommand}" CommandParameter="Overview"
+                     GroupName="ViewTabs"
+                     Style="{StaticResource SegmentedTabStyle}"/>
+
+                                        <RadioButton Content="Table"
+                     Command="{Binding SwitchTabCommand}" CommandParameter="Table"
+                     GroupName="ViewTabs"
+                     Style="{StaticResource SegmentedTabStyle}"
+                     Margin="4,0,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Border>
+
+                        <!-- Dashboard 内容 -->
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Disabled" Padding="20" >
+                            <StackPanel>
+                                <!-- ================= 顶部标题与操作栏 ================= -->
+                                <Grid Margin="0,0,0,24">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Structural Health Overview" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextMain}" TextWrapping="Wrap"/>
+                                        <TextBlock Text="Building O&amp;M Defect Tracking • Last Sync: Today, 10:30 AM" FontSize="12" Foreground="{StaticResource TextSub}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                        <Button Content="Refresh" Style="{StaticResource ModernButton}" Margin="0,0,8,0" Padding="12,6"/>
+                                        <Button Content="Export" Style="{StaticResource ModernButton}" Background="{StaticResource Primary}" Foreground="White" Padding="12,6"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- ================= 核心 KPI 指标卡 (4列) ================= -->
+                                <UniformGrid Columns="4" Margin="0,0,0,24">
+                                    <!-- 活跃缺陷总数 -->
+                                    <Border Background="{StaticResource BgCard}" CornerRadius="12" Padding="16" BorderBrush="{StaticResource BorderBase}" BorderThickness="1">
+                                        <StackPanel>
+                                            <Grid Height="32" Margin="0,0,0,12">
+                                                <TextBlock Text="Active Defects" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextSub}" VerticalAlignment="Center"/>
+                                                <Border Background="#DBEAFE" Width="28" Height="28" CornerRadius="6" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                    <TextBlock Text="📊" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </Grid>
+                                            <TextBlock Text="{Binding TotalDefects}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource TextMain}" Margin="0,0,0,6"/>
+                                            <TextBlock Text="▲ 12% vs last inspection" FontSize="11" Foreground="{StaticResource Danger}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- 危急缺陷 -->
+                                    <Border Background="{StaticResource BgCard}" CornerRadius="12" Padding="16" BorderBrush="{StaticResource BorderBase}" BorderThickness="1" Margin="12,0">
+                                        <StackPanel>
+                                            <Grid Height="32" Margin="0,0,0,12">
+                                                <TextBlock Text="Critical Issues" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextSub}" VerticalAlignment="Center"/>
+                                                <Border Background="#FEE2E2" Width="28" Height="28" CornerRadius="6" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                    <TextBlock Text="⚠️" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </Grid>
+                                            <TextBlock Text="3" FontSize="28" FontWeight="Bold" Foreground="{StaticResource Danger}" Margin="0,0,0,6"/>
+                                            <TextBlock Text="Requires immediate review" FontSize="11" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- 巡检周期 -->
+                                    <Border Background="{StaticResource BgCard}" CornerRadius="12" Padding="16" BorderBrush="{StaticResource BorderBase}" BorderThickness="1" Margin="0,0,12,0">
+                                        <StackPanel>
+                                            <Grid Height="32" Margin="0,0,0,12">
+                                                <TextBlock Text="Inspection Cycle" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextSub}" VerticalAlignment="Center"/>
+                                                <Border Background="#DCFCE7" Width="28" Height="28" CornerRadius="6" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                    <TextBlock Text="📅" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </Grid>
+                                            <TextBlock Text="Q3-2024" FontSize="24" FontWeight="Bold" Foreground="{StaticResource TextMain}" Margin="0,0,0,6"/>
+                                            <TextBlock Text="Next due: Oct 15" FontSize="11" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- 合规率 -->
+                                    <Border Background="{StaticResource BgCard}" CornerRadius="12" Padding="16" BorderBrush="{StaticResource BorderBase}" BorderThickness="1">
+                                        <StackPanel>
+                                            <Grid Height="32" Margin="0,0,0,12">
+                                                <TextBlock Text="Compliance Rate" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextSub}" VerticalAlignment="Center"/>
+                                                <Border Background="#E0E7FF" Width="28" Height="28" CornerRadius="6" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                    <TextBlock Text="🛡️" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </Grid>
+                                            <TextBlock Text="87.4%" FontSize="28" FontWeight="Bold" Foreground="{StaticResource Primary}" Margin="0,0,0,8"/>
+                                            <!-- 修复进度条 -->
+                                            <Grid Height="6" Background="{StaticResource BgHover}">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="87*"/>
+                                                    <ColumnDefinition Width="13*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Border Grid.Column="0" Background="{StaticResource Primary}" CornerRadius="3,0,0,3"/>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+                                </UniformGrid>
+
+                                <!-- ================= 缺陷分布 &amp; 巡检日志 (双栏) ================= -->
+                                <Grid Margin="0,0,0,24" Height="480">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="0.55*"/>
+                                        <ColumnDefinition Width="16"/>
+                                        <ColumnDefinition Width="0.45*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- 左侧：缺陷类型分布 -->
+                                    <Border Grid.Column="0" Background="{StaticResource BgCard}" CornerRadius="12" Padding="20" BorderBrush="{StaticResource BorderBase}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock Text="Defect Distribution by Type" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextMain}" Margin="0,0,0,20" TextWrapping="Wrap"/>
+
+                                            <!-- Crack -->
+                                            <StackPanel Margin="0,0,0,20">
+                                                <Grid Margin="0,0,0,8">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="Cracks (Structural &amp; Non-Structural)" FontSize="13" Foreground="{StaticResource TextMain}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="1" Text="85 Detected" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextSub}" Margin="12,0,0,0"/>
+                                                </Grid>
+                                                <Grid Height="8" Background="{StaticResource BgHover}" >
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="61*"/>
+                                                        <ColumnDefinition Width="39*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Border Grid.Column="0" Background="{StaticResource Danger}" CornerRadius="4,0,0,4"/>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- Spalling -->
+                                            <StackPanel Margin="0,0,0,20">
+                                                <Grid Margin="0,0,0,8">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="Spalling / Concrete Degradation" FontSize="13" Foreground="{StaticResource TextMain}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="1" Text="42 Detected" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextSub}" Margin="12,0,0,0"/>
+                                                </Grid>
+                                                <Grid Height="8" Background="{StaticResource BgHover}" >
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="30*"/>
+                                                        <ColumnDefinition Width="70*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Border Grid.Column="0" Background="{StaticResource Warning}" CornerRadius="4,0,0,4"/>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- Rebar -->
+                                            <StackPanel>
+                                                <Grid Margin="0,0,0,8">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="Rebar Exposure / Corrosion" FontSize="13" Foreground="{StaticResource TextMain}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="1" Text="12 Detected" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextSub}" Margin="12,0,0,0"/>
+                                                </Grid>
+                                                <Grid Height="8" Background="{StaticResource BgHover}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="8.6*"/>
+                                                        <ColumnDefinition Width="91.4*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Border Grid.Column="0" Background="{StaticResource Primary}" CornerRadius="4,0,0,4"/>
+                                                </Grid>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- 右侧：巡检活动日志 -->
+                                    <Border Grid.Column="2" Background="{StaticResource BgCard}" CornerRadius="12" Padding="20" BorderBrush="{StaticResource BorderBase}" BorderThickness="1">
+                                        <StackPanel>
+                                            <Grid Margin="0,0,0,20">
+                                                <TextBlock Text="Inspection Activity Log" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextMain}" TextWrapping="Wrap"/>
+                                                <Button Content="View All" FontSize="12" Foreground="{StaticResource Primary}" Background="Transparent" BorderThickness="0" HorizontalAlignment="Right" VerticalAlignment="Center" Cursor="Hand" Padding="4,2"/>
+                                            </Grid>
+
+                                            <ScrollViewer Height="440" VerticalScrollBarVisibility="Auto">
+                                                <ScrollViewer.Resources>
+                                                    <Style TargetType="ScrollBar" BasedOn="{StaticResource ThinScrollBar}"/>
+                                                </ScrollViewer.Resources>
+                                                <StackPanel>
+                                                    <!-- 日志项 1：危急 -->
+                                                    <Border Padding="14" CornerRadius="10" Background="{StaticResource BgHover}" Margin="0,0,0,12">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                                <ColumnDefinition Width="*"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <Border Grid.Column="0" Width="36" Height="36" CornerRadius="8" Background="#FEE2E2" VerticalAlignment="Top">
+                                                                <TextBlock Text="●" FontSize="20" Foreground="{StaticResource Danger}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                            </Border>
+                                                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                                                <TextBlock Text="Critical Crack Detected - Zone B4" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextMain}" TextWrapping="Wrap"/>
+                                                                <TextBlock Text="AI analysis flagged width &gt; 0.3mm. Requires structural engineer review." FontSize="12" Foreground="{StaticResource TextSub}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                                                <TextBlock Text="Today, 09:15 AM • Auto-Logged" FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,6,0,0"/>
+                                                            </StackPanel>
+                                                        </Grid>
+                                                    </Border>
+
+                                                    <!-- 日志项 2：正常 -->
+                                                    <Border Padding="14" CornerRadius="10" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderBase}" BorderThickness="1" Margin="0,0,0,12">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                                <ColumnDefinition Width="*"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <Border Grid.Column="0" Width="36" Height="36" CornerRadius="8" Background="#DCFCE7" VerticalAlignment="Top">
+                                                                <TextBlock Text="✓" FontSize="18" Foreground="{StaticResource Success}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                            </Border>
+                                                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                                                <TextBlock Text="Routine Inspection Completed" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextMain}" TextWrapping="Wrap"/>
+                                                                <TextBlock Text="Zone A1 verified. No new defects. Model sync successful." FontSize="12" Foreground="{StaticResource TextSub}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                                                <TextBlock Text="Yesterday, 04:30 PM • Inspector: J. Doe" FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,6,0,0"/>
+                                                            </StackPanel>
+                                                        </Grid>
+                                                    </Border>
+
+                                                    <!-- 日志项 3：预警 -->
+                                                    <Border Padding="14" CornerRadius="10" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderBase}" BorderThickness="1">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                                <ColumnDefinition Width="*"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <Border Grid.Column="0" Width="36" Height="36" CornerRadius="8" Background="#FEF3C7" VerticalAlignment="Top">
+                                                                <TextBlock Text="!" FontSize="18" FontWeight="Bold" Foreground="{StaticResource Warning}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                            </Border>
+                                                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                                                <TextBlock Text="Spalling Trend Alert" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextMain}" TextWrapping="Wrap"/>
+                                                                <TextBlock Text="Moisture-induced degradation increased by 15% in basement levels." FontSize="12" Foreground="{StaticResource TextSub}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                                                <TextBlock Text="Oct 10, 2024 • System Monitor" FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,6,0,0"/>
+                                                            </StackPanel>
+                                                        </Grid>
+                                                    </Border>
+                                                </StackPanel>
+                                            </ScrollViewer>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

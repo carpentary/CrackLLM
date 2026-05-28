@@ -1,0 +1,35 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34607.119
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrackManagement", "CrackManagement\CrackManagement.csproj", "{B621CAF9-01B5-493B-9AFB-32BED6586DD2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrackManagementUI", "CrackManagementUI\CrackManagementUI.csproj", "{AEA03A79-AA68-407B-A216-374406BC296E}"
+EndProject
+Project("{888888A0-9F3D-457C-B088-3A5042F75D52}") = "AgentBackend", "AgentBackend\AgentBackend.pyproj", "{91A1C36E-D14F-45A3-AF8A-6B00D003AA2D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B621CAF9-01B5-493B-9AFB-32BED6586DD2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B621CAF9-01B5-493B-9AFB-32BED6586DD2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B621CAF9-01B5-493B-9AFB-32BED6586DD2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B621CAF9-01B5-493B-9AFB-32BED6586DD2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AEA03A79-AA68-407B-A216-374406BC296E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AEA03A79-AA68-407B-A216-374406BC296E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AEA03A79-AA68-407B-A216-374406BC296E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AEA03A79-AA68-407B-A216-374406BC296E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{91A1C36E-D14F-45A3-AF8A-6B00D003AA2D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91A1C36E-D14F-45A3-AF8A-6B00D003AA2D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BE176969-2273-4D16-86DA-14CDC9A6F2BE}
+	EndGlobalSection
+EndGlobal
